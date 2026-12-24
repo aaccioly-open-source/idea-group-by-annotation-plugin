@@ -1,0 +1,57 @@
+<!--
+SPDX-FileCopyrightText: 2026 Anthony Accioly
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>dev.accioly.idea.plugins.idea-group-by-annotation-plugin</id>
+
+    <!-- Public plugin name should be written in Title Case.
+     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Group By Annotation</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/aaccioly-open-source">Anthony Accioly</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        Adds an <b>Annotations</b> grouper to the Java and Kotlin Structure View.<br>
+        Groups methods, fields, properties, and constructor properties by their annotations,
+        with configurable include/exclude patterns. Members with multiple annotations appear
+        under each annotation group, and unannotated members remain at their normal tree level.
+        ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.java</depends>
+    <depends>org.jetbrains.kotlin</depends>
+    <!-- Structure View moved into its own bundled plugin in 2026.2. -->
+    <depends optional="true" config-file="structure-view-compat-modern.xml">com.intellij.structureView</depends>
+    <depends optional="true" config-file="structure-view-compat-legacy.xml">intellij.structureView.plugin</depends>
+
+    <resource-bundle>messages.AnnotationGrouperBundle</resource-bundle>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- If the plugin is published on JetBrains Marketplace, errors reported by users are available on the plugin page.
+             See https://plugins.jetbrains.com/docs/marketplace/error-handler.html#developers-side for details. -->
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
+        <applicationService serviceImplementation="dev.accioly.idea.plugins.groupbyannotation.settings.AnnotationGrouperSettings"/>
+        <applicationConfigurable parentId="tools" id="dev.accioly.idea.plugins.groupbyannotation"
+            bundle="messages.AnnotationGrouperBundle" key="configurable.displayName"
+            instance="dev.accioly.idea.plugins.groupbyannotation.settings.AnnotationGrouperConfigurable"/>
+        <lang.psiStructureViewFactory language="JAVA" order="first"
+            implementationClass="dev.accioly.idea.plugins.groupbyannotation.structureview.java.AnnotationAwareJavaStructureViewFactory"/>
+        <lang.psiStructureViewFactory language="kotlin" order="first"
+            implementationClass="dev.accioly.idea.plugins.groupbyannotation.structureview.kotlin.AnnotationAwareKotlinStructureViewFactory"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK2="true"/>
+    </extensions>
+</idea-plugin>

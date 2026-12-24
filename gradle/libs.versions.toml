@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Anthony Accioly
+#
+# SPDX-License-Identifier: Apache-2.0
+
+[versions]
+junit = "4.13.2"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }

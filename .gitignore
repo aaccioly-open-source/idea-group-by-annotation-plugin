@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Anthony Accioly
+#
+# SPDX-License-Identifier: Apache-2.0
+
+.gradle
+.idea
+.intellijPlatform
+build

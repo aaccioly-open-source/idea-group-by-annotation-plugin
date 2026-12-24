@@ -1,0 +1,12 @@
+<!--
+SPDX-FileCopyrightText: 2026 Anthony Accioly
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<!--
+Optional dependency marker for newer IDEs where Structure View APIs live in a separate bundled
+plugin. The plugin's extensions remain in the main descriptor so they also work on older IDEs
+where Structure View is part of the platform.
+-->
+<idea-plugin/>
