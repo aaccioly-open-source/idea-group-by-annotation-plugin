@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Anthony Accioly
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Group By Annotation
+# Group by Annotation
 
 <img src="src/main/resources/META-INF/pluginIcon.svg" width="96" height="96" alt="Group By Annotation logo" align="right"/>
 
@@ -12,11 +12,7 @@ A simple IntelliJ IDEA plugin that adds an **Annotations** grouper to the Struct
 
 ## Demo
 
-<video src="docs/how-to-use.mov" controls width="720">
-  Your browser does not support the video tag.
-</video>
-
-[Open the how-to-use video](docs/how-to-use.mov)
+https://github.com/user-attachments/assets/45c79693-c76f-4e72-86df-05ec5df3c35c
 
 ## What it does
 
