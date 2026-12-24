@@ -8,6 +8,8 @@ SPDX-License-Identifier: Apache-2.0
 
 # Group By Annotation Changelog
 
+## [Unreleased]
+
 ## [0.0.1-alpha] - 2026-12-24
 
 ### Added
